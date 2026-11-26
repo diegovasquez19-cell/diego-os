@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "quote-estimate-builder": {
+      "type": "streamable-http",
+      "url": "REPLACE_WITH_PUBLIC_HTTPS_ORIGIN/quote-estimate-builder/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
+    }
+  }
+}

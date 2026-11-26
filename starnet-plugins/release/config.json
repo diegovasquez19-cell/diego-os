@@ -1,0 +1,16 @@
+{
+  "_comment": "Fill every REPLACE_ value, then run: python release/build_packages.py. The build refuses to make submission ZIPs while any REPLACE_ value remains.",
+  "base_url": "REPLACE_WITH_PUBLIC_HTTPS_ORIGIN",
+  "developer_name": "REPLACE_WITH_VERIFIED_OPENAI_ORG_NAME",
+  "author_email": "REPLACE_WITH_SUPPORT_EMAIL",
+  "website_url": "REPLACE_WITH_STARNET_WEBSITE_URL",
+  "demo_recording_urls": {
+    "invoice-generator": "REPLACE_WITH_DEMO_VIDEO_URL",
+    "quote-estimate-builder": "REPLACE_WITH_DEMO_VIDEO_URL",
+    "time-card-calculator": "REPLACE_WITH_DEMO_VIDEO_URL",
+    "margin-markup-calculator": "REPLACE_WITH_DEMO_VIDEO_URL",
+    "pdf-to-excel": "REPLACE_WITH_DEMO_VIDEO_URL"
+  },
+  "countries": ["US"],
+  "version": "0.1.0"
+}

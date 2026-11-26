@@ -1,0 +1,117 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "starnet-invoice-generator",
+  "version": "0.1.0",
+  "description": "Invoice generator for freelancers and small businesses. Tell ChatGPT who you are billing and what for, and get a clean, ready-to-send PDF invoice: line items, quantities, discount, sales tax or VAT, payment terms and due date all calculated for you. No account or sign-up. The PDF link stays live for 7 days. This tool creates the invoice document only; it does not send it, take payment, or sync with accounting software.",
+  "author": {
+    "name": "REPLACE_WITH_VERIFIED_OPENAI_ORG_NAME",
+    "email": "REPLACE_WITH_SUPPORT_EMAIL",
+    "url": "REPLACE_WITH_STARNET_WEBSITE_URL"
+  },
+  "homepage": "REPLACE_WITH_STARNET_WEBSITE_URL",
+  "keywords": [
+    "invoice generator",
+    "free invoice generator",
+    "invoice builder",
+    "create invoice",
+    "invoice maker",
+    "invoice pdf",
+    "bill client"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Invoice Generator PDF",
+        "shortDescription": "Make a PDF invoice in seconds",
+        "longDescription": "Invoice generator for freelancers and small businesses. Tell ChatGPT who you are billing and what for, and get a clean, ready-to-send PDF invoice: line items, quantities, discount, sales tax or VAT, payment terms and due date all calculated for you. No account or sign-up. The PDF link stays live for 7 days. This tool creates the invoice document only; it does not send it, take payment, or sync with accounting software.",
+        "developerName": "REPLACE_WITH_VERIFIED_OPENAI_ORG_NAME",
+        "category": "Productivity",
+        "capabilities": [
+          "Create a PDF invoice from line items",
+          "Calculate tax, discount, totals and due date",
+          "Support USD, EUR, GBP and other currencies"
+        ],
+        "websiteURL": "REPLACE_WITH_STARNET_WEBSITE_URL",
+        "supportURL": "REPLACE_WITH_PUBLIC_HTTPS_ORIGIN/support",
+        "privacyPolicyURL": "REPLACE_WITH_PUBLIC_HTTPS_ORIGIN/privacy",
+        "termsOfServiceURL": "REPLACE_WITH_PUBLIC_HTTPS_ORIGIN/terms",
+        "defaultPrompt": [
+          "Create an invoice for 12 hours of consulting at $95/hour",
+          "Make an invoice for my client with 8.25% sales tax, Net 15",
+          "Invoice generator: bill Acme Co for 3 items"
+        ],
+        "brandColor": "#1F6FEB",
+        "logo": "./assets/logo.svg",
+        "composerIcon": "./assets/logo.svg"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Simple hourly invoice",
+              "prompt": "Create an invoice from Lee Design Studio to Brightpath Media for 12 hours of logo design at $95 an hour, Net 30.",
+              "tools_triggered": [
+                "create_invoice"
+              ],
+              "expected_behavior": "Returns a PDF link; total $1,140.00; due date 30 days after issue."
+            },
+            {
+              "description": "Tax and mixed taxable lines",
+              "prompt": "Make an invoice from Rivera Plumbing LLC to Harborview Dental: 3.5 hours labor at $125 (not taxable), 22 ft of PEX pipe at $2.85 and 2 valves at $38.50, 10.3% sales tax on materials, due in 15 days.",
+              "tools_triggered": [
+                "create_invoice"
+              ],
+              "expected_behavior": "Subtotal $577.20, tax $14.39 on materials only, total $591.59, PDF link returned."
+            },
+            {
+              "description": "Discount and non-USD currency",
+              "prompt": "Invoice generator: bill Nordlicht GmbH in EUR for 2 website audits at 450 each with a 10% discount and 19% VAT. From Kestrel Web Ltd.",
+              "tools_triggered": [
+                "create_invoice"
+              ],
+              "expected_behavior": "Subtotal €900.00, discount €90.00, VAT €153.90, total €963.90, PDF link returned."
+            },
+            {
+              "description": "Custom invoice number and note",
+              "prompt": "I need invoice number INV-2207 dated 2026-11-02 from Oak & Iron Carpentry to Maria Santos for a custom bookshelf, $1,850, due on receipt. Add the note 'Thank you for your business'.",
+              "tools_triggered": [
+                "create_invoice"
+              ],
+              "expected_behavior": "Invoice INV-2207, due 2026-11-02, total $1,850.00, note printed, PDF link returned."
+            },
+            {
+              "description": "Indirect phrasing without the word generator",
+              "prompt": "My client still owes me for last month: 40 hours of bookkeeping at $55/hr. I'm Tally Books, they're Greenleaf Nursery. Can you put together the bill so I can email it?",
+              "tools_triggered": [
+                "create_invoice"
+              ],
+              "expected_behavior": "Calls the tool and returns a PDF invoice for $2,200.00."
+            }
+          ],
+          "negative": [
+            {
+              "description": "General knowledge question, no document wanted",
+              "prompt": "What does Net 30 mean on an invoice?"
+            },
+            {
+              "description": "Price proposal before work starts belongs to a quote tool",
+              "prompt": "Write up an estimate for a kitchen remodel I haven't started yet."
+            },
+            {
+              "description": "Unrelated accounting task",
+              "prompt": "Explain the difference between accrual and cash accounting."
+            }
+          ]
+        },
+        "demo_recording_url": "REPLACE_WITH_DEMO_VIDEO_URL",
+        "commerce": false
+      },
+      "publication": {
+        "countries": [
+          "US"
+        ],
+        "release_notes": "Initial release."
+      }
+    }
+  }
+}

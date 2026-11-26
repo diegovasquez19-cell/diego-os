@@ -1,0 +1,117 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "starnet-pdf-to-excel",
+  "version": "0.1.0",
+  "description": "PDF to Excel converter. Attach a PDF and get a real .xlsx workbook back: every table on its own sheet, rows and columns kept, amounts stored as numbers you can sum, and tables that continue across pages joined into one. Good for statements, price lists, reports and invoices. Works on PDFs with selectable text; scanned or photographed PDFs are not supported because the tool has no OCR. Uploaded PDFs are processed and not kept.",
+  "author": {
+    "name": "REPLACE_WITH_VERIFIED_OPENAI_ORG_NAME",
+    "email": "REPLACE_WITH_SUPPORT_EMAIL",
+    "url": "REPLACE_WITH_STARNET_WEBSITE_URL"
+  },
+  "homepage": "REPLACE_WITH_STARNET_WEBSITE_URL",
+  "keywords": [
+    "pdf to excel",
+    "convert pdf to excel",
+    "pdf to excel converter",
+    "pdf to xlsx",
+    "pdf table to excel",
+    "bank statement to excel",
+    "pdf to spreadsheet"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "PDF to Excel Converter",
+        "shortDescription": "Turn PDF tables into Excel",
+        "longDescription": "PDF to Excel converter. Attach a PDF and get a real .xlsx workbook back: every table on its own sheet, rows and columns kept, amounts stored as numbers you can sum, and tables that continue across pages joined into one. Good for statements, price lists, reports and invoices. Works on PDFs with selectable text; scanned or photographed PDFs are not supported because the tool has no OCR. Uploaded PDFs are processed and not kept.",
+        "developerName": "REPLACE_WITH_VERIFIED_OPENAI_ORG_NAME",
+        "category": "Productivity",
+        "capabilities": [
+          "Convert PDF tables to an Excel workbook",
+          "Keep numbers as numbers and merge multi-page tables",
+          "Choose specific pages to convert"
+        ],
+        "websiteURL": "REPLACE_WITH_STARNET_WEBSITE_URL",
+        "supportURL": "REPLACE_WITH_PUBLIC_HTTPS_ORIGIN/support",
+        "privacyPolicyURL": "REPLACE_WITH_PUBLIC_HTTPS_ORIGIN/privacy",
+        "termsOfServiceURL": "REPLACE_WITH_PUBLIC_HTTPS_ORIGIN/terms",
+        "defaultPrompt": [
+          "Convert this PDF to Excel",
+          "Pull the table out of this statement into a spreadsheet",
+          "PDF to Excel, pages 2-4 only"
+        ],
+        "brandColor": "#CF222E",
+        "logo": "./assets/logo.svg",
+        "composerIcon": "./assets/logo.svg"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Convert an attached statement",
+              "prompt": "Convert this PDF to Excel.",
+              "tools_triggered": [
+                "convert_pdf_to_excel"
+              ],
+              "expected_behavior": "Returns an .xlsx link with one sheet per table and a preview of the first rows."
+            },
+            {
+              "description": "Indirect wording",
+              "prompt": "I need the transactions in this statement in a spreadsheet so I can sort them.",
+              "tools_triggered": [
+                "convert_pdf_to_excel"
+              ],
+              "expected_behavior": "Calls the tool with the attached PDF and returns the workbook link."
+            },
+            {
+              "description": "Page range",
+              "prompt": "PDF to Excel, but only page 2 of this file.",
+              "tools_triggered": [
+                "convert_pdf_to_excel"
+              ],
+              "expected_behavior": "Reads only page 2 and returns the tables found there."
+            },
+            {
+              "description": "Multi-page table",
+              "prompt": "This price list runs over several pages. Can you get it into one Excel sheet?",
+              "tools_triggered": [
+                "convert_pdf_to_excel"
+              ],
+              "expected_behavior": "Joins the continued table into a single sheet and reports the row count."
+            },
+            {
+              "description": "Scanned PDF is reported, not guessed",
+              "prompt": "Convert this scanned receipt PDF to Excel.",
+              "tools_triggered": [
+                "convert_pdf_to_excel"
+              ],
+              "expected_behavior": "Returns no workbook and a warning that the PDF has no text layer and needs OCR."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Summarizing is not conversion",
+              "prompt": "Summarize the key points of this PDF report."
+            },
+            {
+              "description": "Different target format",
+              "prompt": "Convert this PDF to a Word document."
+            },
+            {
+              "description": "PDF editing",
+              "prompt": "Merge these two PDFs into one file."
+            }
+          ]
+        },
+        "demo_recording_url": "REPLACE_WITH_DEMO_VIDEO_URL",
+        "commerce": false
+      },
+      "publication": {
+        "countries": [
+          "US"
+        ],
+        "release_notes": "Initial release."
+      }
+    }
+  }
+}

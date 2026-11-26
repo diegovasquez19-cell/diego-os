@@ -1,0 +1,117 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "starnet-time-card-calculator",
+  "version": "0.1.0",
+  "description": "Time card calculator for employees, managers and small-business owners. Paste clock-in and clock-out times and get hours worked per person per week, with unpaid lunch breaks subtracted, overnight shifts handled, optional rounding, weekly and daily overtime split out, and gross pay when you give an hourly rate. Includes an Excel timesheet to download. Results are gross figures before taxes; this is not payroll or legal advice.",
+  "author": {
+    "name": "REPLACE_WITH_VERIFIED_OPENAI_ORG_NAME",
+    "email": "REPLACE_WITH_SUPPORT_EMAIL",
+    "url": "REPLACE_WITH_STARNET_WEBSITE_URL"
+  },
+  "homepage": "REPLACE_WITH_STARNET_WEBSITE_URL",
+  "keywords": [
+    "time card calculator",
+    "timecard calculator",
+    "work hours calculator",
+    "hours worked calculator",
+    "timesheet calculator",
+    "hours calculator with lunch",
+    "overtime calculator"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Time Card Calculator",
+        "shortDescription": "Hours, overtime and gross pay",
+        "longDescription": "Time card calculator for employees, managers and small-business owners. Paste clock-in and clock-out times and get hours worked per person per week, with unpaid lunch breaks subtracted, overnight shifts handled, optional rounding, weekly and daily overtime split out, and gross pay when you give an hourly rate. Includes an Excel timesheet to download. Results are gross figures before taxes; this is not payroll or legal advice.",
+        "developerName": "REPLACE_WITH_VERIFIED_OPENAI_ORG_NAME",
+        "category": "Productivity",
+        "capabilities": [
+          "Total work hours from clock-in and clock-out times",
+          "Split regular and overtime hours by week",
+          "Calculate gross pay and export an Excel timesheet"
+        ],
+        "websiteURL": "REPLACE_WITH_STARNET_WEBSITE_URL",
+        "supportURL": "REPLACE_WITH_PUBLIC_HTTPS_ORIGIN/support",
+        "privacyPolicyURL": "REPLACE_WITH_PUBLIC_HTTPS_ORIGIN/privacy",
+        "termsOfServiceURL": "REPLACE_WITH_PUBLIC_HTTPS_ORIGIN/terms",
+        "defaultPrompt": [
+          "Time card calculator: Mon 8:00-4:30, Tue 8:15-5:00, 30 min lunch",
+          "How many hours did I work this week with overtime after 40?",
+          "Calculate timesheet hours and pay at $22/hour"
+        ],
+        "brandColor": "#1A7F37",
+        "logo": "./assets/logo.svg",
+        "composerIcon": "./assets/logo.svg"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "One week with lunch breaks",
+              "prompt": "Time card calculator: Monday 8:00 to 4:30, Tuesday 8:15 to 5:00, Wednesday 7:45 to 4:15, each with a 30 minute lunch, week of Nov 16 2026. How many hours did Sam work?",
+              "tools_triggered": [
+                "calculate_timecard"
+              ],
+              "expected_behavior": "Returns 24.25 total hours for Sam and an Excel link."
+            },
+            {
+              "description": "Overtime and pay",
+              "prompt": "Marcus worked Nov 16-20 2026: 7:00-16:30, 7:00-17:00, 7:00-18:00, 7:00-16:30 and 7:00-15:00, 30 minute break each day, $31.50 an hour. What's his regular, overtime and gross pay?",
+              "tools_triggered": [
+                "calculate_timecard"
+              ],
+              "expected_behavior": "45.5 total hours, 40 regular, 5.5 overtime, gross pay $1,519.88."
+            },
+            {
+              "description": "Overnight shift",
+              "prompt": "I clocked in at 10 PM on Nov 20 2026 and out at 6:15 AM. 30 minute break. How long was my shift?",
+              "tools_triggered": [
+                "calculate_timecard"
+              ],
+              "expected_behavior": "7.75 hours, with a note that the shift was treated as overnight."
+            },
+            {
+              "description": "Two employees, daily overtime",
+              "prompt": "Calculate the timesheet for Ana and Ben on 2026-11-17: Ana 6:00-17:00 with 60 min break, Ben 9:00-17:30 with 30 min break. Use daily overtime after 8 hours.",
+              "tools_triggered": [
+                "calculate_timecard"
+              ],
+              "expected_behavior": "Ana 10 hours (8 regular, 2 overtime); Ben 8 hours (no overtime)."
+            },
+            {
+              "description": "Rounding to quarter hours",
+              "prompt": "Work hours calculator with 15 minute rounding: Nov 18 2026 in 7:02 out 16:35, 30 minute lunch, employee Jo.",
+              "tools_triggered": [
+                "calculate_timecard"
+              ],
+              "expected_behavior": "9.0 hours after rounding 543 minutes to the nearest 15."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Tax withholding is out of scope",
+              "prompt": "How much federal income tax will be withheld from a $1,500 paycheck?"
+            },
+            {
+              "description": "Date arithmetic that is not a work shift",
+              "prompt": "How many days are there between March 3 and June 19?"
+            },
+            {
+              "description": "Legal question, no calculation",
+              "prompt": "Is my employer allowed to make me work through lunch in Ohio?"
+            }
+          ]
+        },
+        "demo_recording_url": "REPLACE_WITH_DEMO_VIDEO_URL",
+        "commerce": false
+      },
+      "publication": {
+        "countries": [
+          "US"
+        ],
+        "release_notes": "Initial release."
+      }
+    }
+  }
+}

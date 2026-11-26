@@ -1,0 +1,117 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "starnet-margin-markup-calculator",
+  "version": "0.1.0",
+  "description": "Profit margin calculator and markup calculator in one. Give a cost and a selling price to see profit, gross margin % and markup %; or give a cost and a target margin or markup to get the price to charge. Works for one product or a whole price list, with blended totals and an Excel price sheet. Covers gross margin only: overhead, taxes and net profit are not included. Not for stock-trading margin.",
+  "author": {
+    "name": "REPLACE_WITH_VERIFIED_OPENAI_ORG_NAME",
+    "email": "REPLACE_WITH_SUPPORT_EMAIL",
+    "url": "REPLACE_WITH_STARNET_WEBSITE_URL"
+  },
+  "homepage": "REPLACE_WITH_STARNET_WEBSITE_URL",
+  "keywords": [
+    "profit margin calculator",
+    "markup calculator",
+    "gross margin calculator",
+    "margin calculator",
+    "calculate markup",
+    "markup percentage calculator",
+    "selling price calculator"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Margin & Markup Calculator",
+        "shortDescription": "Profit margin, markup, pricing",
+        "longDescription": "Profit margin calculator and markup calculator in one. Give a cost and a selling price to see profit, gross margin % and markup %; or give a cost and a target margin or markup to get the price to charge. Works for one product or a whole price list, with blended totals and an Excel price sheet. Covers gross margin only: overhead, taxes and net profit are not included. Not for stock-trading margin.",
+        "developerName": "REPLACE_WITH_VERIFIED_OPENAI_ORG_NAME",
+        "category": "Finance",
+        "capabilities": [
+          "Calculate gross margin and markup from cost and price",
+          "Find the price for a target margin or markup",
+          "Price a whole product list and export to Excel"
+        ],
+        "websiteURL": "REPLACE_WITH_STARNET_WEBSITE_URL",
+        "supportURL": "REPLACE_WITH_PUBLIC_HTTPS_ORIGIN/support",
+        "privacyPolicyURL": "REPLACE_WITH_PUBLIC_HTTPS_ORIGIN/privacy",
+        "termsOfServiceURL": "REPLACE_WITH_PUBLIC_HTTPS_ORIGIN/terms",
+        "defaultPrompt": [
+          "Profit margin calculator: cost $12, price $20",
+          "What should I charge for a 40% margin on a $7.50 cost?",
+          "Markup calculator for my price list"
+        ],
+        "brandColor": "#BF8700",
+        "logo": "./assets/logo.svg",
+        "composerIcon": "./assets/logo.svg"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Margin from cost and price",
+              "prompt": "Profit margin calculator: my cost is $12 and I sell for $20.",
+              "tools_triggered": [
+                "calculate_margin_markup"
+              ],
+              "expected_behavior": "Profit $8.00, margin 40.00%, markup 66.67%."
+            },
+            {
+              "description": "Price from target margin",
+              "prompt": "What should I charge for a 40% margin on an item that costs me $7.50?",
+              "tools_triggered": [
+                "calculate_margin_markup"
+              ],
+              "expected_behavior": "Price $12.50, profit $5.00, markup 66.67%."
+            },
+            {
+              "description": "Price from target markup",
+              "prompt": "Markup calculator: cost $48, I want 65% markup. What's the selling price and the margin?",
+              "tools_triggered": [
+                "calculate_margin_markup"
+              ],
+              "expected_behavior": "Price $79.20, margin 39.39%."
+            },
+            {
+              "description": "Price list with blended totals",
+              "prompt": "Here's my price list: candle cost 3.10 sells 12, diffuser cost 6.40 sells 24, soap cost 1.20 sells 6. I sell 200, 80 and 350 a month. What are my margins overall?",
+              "tools_triggered": [
+                "calculate_margin_markup"
+              ],
+              "expected_behavior": "Per-item margins 74.17%, 73.33%, 80.00%; blended margin 75.83%; Excel link returned."
+            },
+            {
+              "description": "Indirect wording",
+              "prompt": "I buy shirts at $9 each. How much do I need to sell them for to keep half of every sale as profit?",
+              "tools_triggered": [
+                "calculate_margin_markup"
+              ],
+              "expected_behavior": "Uses a 50% target margin; price $18.00."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Brokerage margin is a different topic",
+              "prompt": "How much margin do I need to buy 100 shares of a $50 stock at 50% initial margin?"
+            },
+            {
+              "description": "Net profit and tax question",
+              "prompt": "What will my net income be after self-employment tax on $80,000?"
+            },
+            {
+              "description": "Conceptual question, no numbers",
+              "prompt": "Why do restaurants have lower margins than software companies?"
+            }
+          ]
+        },
+        "demo_recording_url": "REPLACE_WITH_DEMO_VIDEO_URL",
+        "commerce": false
+      },
+      "publication": {
+        "countries": [
+          "US"
+        ],
+        "release_notes": "Initial release."
+      }
+    }
+  }
+}

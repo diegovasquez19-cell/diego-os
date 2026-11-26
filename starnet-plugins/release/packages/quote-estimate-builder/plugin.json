@@ -1,0 +1,117 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "starnet-quote-estimate-builder",
+  "version": "0.1.0",
+  "description": "Turn a job description into a professional quote or estimate PDF. Works like a quote template or estimate template that fills itself in: priced line items, optional add-ons shown separately, tax, deposit to start, a valid-until date and an acceptance signature line. Built for contractors, trades, freelancers and agencies. No account needed. The tool prepares the document; it does not send it or collect e-signatures.",
+  "author": {
+    "name": "REPLACE_WITH_VERIFIED_OPENAI_ORG_NAME",
+    "email": "REPLACE_WITH_SUPPORT_EMAIL",
+    "url": "REPLACE_WITH_STARNET_WEBSITE_URL"
+  },
+  "homepage": "REPLACE_WITH_STARNET_WEBSITE_URL",
+  "keywords": [
+    "quote template",
+    "estimate template",
+    "free quote template",
+    "job estimate template",
+    "quotation template",
+    "estimate maker",
+    "free estimate generator"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Quote & Estimate Builder",
+        "shortDescription": "PDF quotes and job estimates",
+        "longDescription": "Turn a job description into a professional quote or estimate PDF. Works like a quote template or estimate template that fills itself in: priced line items, optional add-ons shown separately, tax, deposit to start, a valid-until date and an acceptance signature line. Built for contractors, trades, freelancers and agencies. No account needed. The tool prepares the document; it does not send it or collect e-signatures.",
+        "developerName": "REPLACE_WITH_VERIFIED_OPENAI_ORG_NAME",
+        "category": "Productivity",
+        "capabilities": [
+          "Create a quote or job estimate PDF",
+          "List optional add-ons outside the total",
+          "Calculate tax, deposit and valid-until date"
+        ],
+        "websiteURL": "REPLACE_WITH_STARNET_WEBSITE_URL",
+        "supportURL": "REPLACE_WITH_PUBLIC_HTTPS_ORIGIN/support",
+        "privacyPolicyURL": "REPLACE_WITH_PUBLIC_HTTPS_ORIGIN/privacy",
+        "termsOfServiceURL": "REPLACE_WITH_PUBLIC_HTTPS_ORIGIN/terms",
+        "defaultPrompt": [
+          "Make an estimate for a bathroom remodel with a 40% deposit",
+          "Create a quote for 3 line items valid for 30 days",
+          "Job estimate template for a fence installation"
+        ],
+        "brandColor": "#8250DF",
+        "logo": "./assets/logo.svg",
+        "composerIcon": "./assets/logo.svg"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Contractor estimate with deposit",
+              "prompt": "Make an estimate from Rivera Plumbing LLC for Dana Whitfield: tankless water heater $1,899, vent kit $640, 9 hours labor at $125 (labor not taxed), 8.1% tax, 40% deposit, valid 21 days.",
+              "tools_triggered": [
+                "create_quote"
+              ],
+              "expected_behavior": "Estimate PDF link; total $3,869.66; deposit $1,547.86; valid-until 21 days after issue."
+            },
+            {
+              "description": "Fixed-price quote",
+              "prompt": "Create a quote from Pixel & Pine Studio to Corvid Coffee for a brand refresh: logo redesign $2,400, brand guidelines $1,200, valid for 30 days.",
+              "tools_triggered": [
+                "create_quote"
+              ],
+              "expected_behavior": "Quote PDF link with total $3,600.00 and a signature line."
+            },
+            {
+              "description": "Optional add-on excluded from total",
+              "prompt": "Quote for lawn care from GreenEdge Lawn to Tom Baker: weekly mowing for 4 weeks at $55 each, and optionally aeration for $140 if he wants it.",
+              "tools_triggered": [
+                "create_quote"
+              ],
+              "expected_behavior": "Total $220.00; aeration listed as optional ($140.00) and not in the total."
+            },
+            {
+              "description": "Template-style phrasing",
+              "prompt": "I need a job estimate template filled in for painting 3 rooms at $450 each plus $180 in paint. I'm Brushworks Painting, customer is Elena Ruiz.",
+              "tools_triggered": [
+                "create_quote"
+              ],
+              "expected_behavior": "Estimate PDF with estimated total $1,530.00."
+            },
+            {
+              "description": "Bid with discount",
+              "prompt": "Put together a bid from Summit Roofing to Lakeside HOA: roof inspection for 12 units at $150 each with a 10% volume discount.",
+              "tools_triggered": [
+                "create_quote"
+              ],
+              "expected_behavior": "Subtotal $1,800.00, discount $180.00, total $1,620.00, PDF link returned."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Billing for finished work belongs to an invoice tool",
+              "prompt": "Send a bill to my client for the work I completed last week."
+            },
+            {
+              "description": "Pricing advice, no document",
+              "prompt": "How much do plumbers usually charge per hour in Texas?"
+            },
+            {
+              "description": "Narrative proposal, not a priced quote",
+              "prompt": "Write a two-page proposal explaining why our agency is the best fit."
+            }
+          ]
+        },
+        "demo_recording_url": "REPLACE_WITH_DEMO_VIDEO_URL",
+        "commerce": false
+      },
+      "publication": {
+        "countries": [
+          "US"
+        ],
+        "release_notes": "Initial release."
+      }
+    }
+  }
+}

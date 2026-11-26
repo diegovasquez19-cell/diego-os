@@ -1,0 +1,232 @@
+============================================================================== 
+invoice-generator  →  create_invoice
+tools listed: ['create_invoice'] | title: 'Create invoice PDF' | hints: readOnly=False destructive=False openWorld=False | outputSchema: True
+{
+ "document_number": "INV-1042",
+ "currency": "USD",
+ "subtotal": 712.2,
+ "discount": 0.0,
+ "tax": 14.39,
+ "total": 726.59,
+ "total_formatted": "$726.59",
+ "key_date_label": "due_date",
+ "key_date": "2026-12-05",
+ "line_count": 5,
+ "pdf_url": "http://127.0.0.1:8787/f/vAJNwZ_NWiO2vaPRCSi7ww/INV-1042.pdf",
+ "link_expires_in_days": 7,
+ "optional_items_total": null,
+ "deposit_due": null,
+ "help_url": "http://127.0.0.1:8787/inquire?p=invoice-generator&r=mn2LuGkp58ip"
+}
+download: HTTP 200, 3,081 bytes, PDF
+============================================================================== 
+quote-estimate-builder  →  create_quote
+tools listed: ['create_quote'] | title: 'Create quote or estimate PDF' | hints: readOnly=False destructive=False openWorld=False | outputSchema: True
+{
+ "document_number": "EST-20261120-KVSV",
+ "currency": "USD",
+ "subtotal": 3812.0,
+ "discount": 0.0,
+ "tax": 205.66,
+ "total": 4017.66,
+ "total_formatted": "$4,017.66",
+ "key_date_label": "valid_until",
+ "key_date": "2026-12-11",
+ "line_count": 5,
+ "pdf_url": "http://127.0.0.1:8787/f/gTMPCEKjgg3cDxObzCtcCw/EST-20261120-KVSV.pdf",
+ "link_expires_in_days": 7,
+ "optional_items_total": 520.0,
+ "deposit_due": 1607.06,
+ "help_url": "http://127.0.0.1:8787/inquire?p=quote-estimate-builder&r=KvsvU3CtRbKC"
+}
+download: HTTP 200, 3,264 bytes, PDF
+============================================================================== 
+time-card-calculator  →  calculate_timecard
+tools listed: ['calculate_timecard'] | title: 'Calculate time card hours' | hints: readOnly=False destructive=False openWorld=False | outputSchema: True
+{
+ "weeks": [
+  {
+   "employee": "Marcus Lee",
+   "week_start": "2026-11-16",
+   "shifts": 5,
+   "total_hours": 43.25,
+   "regular_hours": 40.0,
+   "overtime_hours": 3.25,
+   "gross_pay": 1413.56
+  },
+  {
+   "employee": "Priya Nair",
+   "week_start": "2026-11-16",
+   "shifts": 4,
+   "total_hours": 26.5,
+   "regular_hours": 26.5,
+   "overtime_hours": 0.0,
+   "gross_pay": 715.5
+  }
+ ],
+ "grand_total_hours": 69.75,
+ "grand_total_overtime_hours": 3.25,
+ "grand_total_gross_pay": 2129.06,
+ "rules_applied": "Overtime after 40 h/week at 1.5x; weeks start Monday; shifts rounded to 15 min",
+ "warnings": [
+  "Marcus Lee 2026-11-20: clock-out is not after clock-in, treated as an overnight shift."
+ ],
+ "spreadsheet_url": "http://127.0.0.1:8787/f/CTv0IRjqC3qCFSQrMzNZ-w/time-card.xlsx",
+ "link_expires_in_days": 7,
+ "help_url": "http://127.0.0.1:8787/inquire?p=time-card-calculator&r=luMEPFGJx3s-"
+}
+download: HTTP 200, 6,042 bytes, XLSX
+  sheet 'Summary': 3 rows x 7 cols; last row: ['Priya Nair', '2026-11-16', 4, 26.5, 26.5, 0, 715.5]
+  sheet 'Shifts': 10 rows x 6 cols; last row: ['Priya Nair', '2026-11-21', '09:00', '13:00', 0, 4]
+============================================================================== 
+margin-markup-calculator  →  calculate_margin_markup
+tools listed: ['calculate_margin_markup'] | title: 'Calculate margin, markup and price' | hints: readOnly=False destructive=False openWorld=False | outputSchema: True
+{
+ "items": [
+  {
+   "name": "House blend 12 oz bag",
+   "cost": 6.8,
+   "price": 15.0,
+   "profit_per_unit": 8.2,
+   "margin_percent": 54.67,
+   "markup_percent": 120.59,
+   "basis": "given",
+   "units": 420.0,
+   "total_revenue": 6300.0,
+   "total_profit": 3444.0
+  },
+  {
+   "name": "Single-origin Ethiopia 12 oz",
+   "cost": 9.4,
+   "price": 20.9,
+   "profit_per_unit": 11.5,
+   "margin_percent": 55.02,
+   "markup_percent": 122.34,
+   "basis": "from target margin 55%",
+   "units": 160.0,
+   "total_revenue": 3344.0,
+   "total_profit": 1840.0
+  },
+  {
+   "name": "Cold brew concentrate 32 oz",
+   "cost": 4.15,
+   "price": 11.6,
+   "profit_per_unit": 7.45,
+   "margin_percent": 64.22,
+   "markup_percent": 179.52,
+   "basis": "from target markup 180%",
+   "units": 240.0,
+   "total_revenue": 2784.0,
+   "total_profit": 1788.0
+  },
+  {
+   "name": "Ceramic mug",
+   "cost": 5.25,
+   "price": 14.0,
+   "profit_per_unit": 8.75,
+   "margin_percent": 62.5,
+   "markup_percent": 166.67,
+   "basis": "given",
+   "units": 75.0,
+   "total_revenue": 1050.0,
+   "total_profit": 656.25
+  }
+ ],
+ "total_revenue": 13478.0,
+ "total_cost": 5749.75,
+ "total_profit": 7728.25,
+ "blended_margin_percent": 57.34,
+ "blended_markup_percent": 134.41,
+ "formulas": "margin % = (price - cost) / price x 100; markup % = (price - cost) / cost x 100; price for target margin = cost / (1 - margin); price for target markup = cost x (1 + markup)",
+ "spreadsheet_url": "http://127.0.0.1:8787/f/18CMxPcoTvgeT3XJatCzjA/price-sheet.xlsx",
+ "help_url": "http://127.0.0.1:8787/inquire?p=margin-markup-calculator&r=R0wTM09d1Us-"
+}
+download: HTTP 200, 5,398 bytes, XLSX
+  sheet 'Price sheet': 6 rows x 10 cols; last row: ['TOTAL', 5749.75, None, None, 57.34, 134.41, None, 13478, 7728.25, 'blended']
+============================================================================== 
+pdf-to-excel  →  convert_pdf_to_excel
+tools listed: ['convert_pdf_to_excel'] | title: 'Convert PDF tables to Excel' | hints: readOnly=False destructive=False openWorld=False | outputSchema: True
+{
+ "source_file": "northside-statement-oct-2026.pdf",
+ "pages_read": 2,
+ "tables_found": 3,
+ "total_rows": 20,
+ "sheets": [
+  {
+   "sheet": "Table 1 (p1)",
+   "page": 1,
+   "rows": 15,
+   "columns": 6,
+   "method": "ruled"
+  },
+  {
+   "sheet": "Table 2 (p2)",
+   "page": 2,
+   "rows": 5,
+   "columns": 3,
+   "method": "aligned"
+  }
+ ],
+ "preview_sheet": "Table 1 (p1)",
+ "preview_rows": [
+  [
+   "Date",
+   "Invoice",
+   "Description",
+   "Qty",
+   "Unit Price",
+   "Amount"
+  ],
+  [
+   "2026-10-01",
+   "INV-3381",
+   "Copper pipe 3/4 in x 10 ft",
+   "24",
+   "18.40",
+   "441.60"
+  ],
+  [
+   "2026-10-01",
+   "INV-3381",
+   "PEX fittings assorted",
+   "150",
+   "1.15",
+   "172.50"
+  ],
+  [
+   "2026-10-03",
+   "INV-3390",
+   "50 gal water heater",
+   "2",
+   "1,249.00",
+   "2,498.00"
+  ],
+  [
+   "2026-10-03",
+   "INV-3390",
+   "Expansion tank 2 gal",
+   "2",
+   "46.75",
+   "93.50"
+  ],
+  [
+   "2026-10-07",
+   "INV-3402",
+   "Ball valve 1 in brass",
+   "40",
+   "14.20",
+   "568.00"
+  ]
+ ],
+ "warnings": [
+  "Some tables had no drawn grid lines, so columns were inferred from text alignment. Check those sheets."
+ ],
+ "spreadsheet_url": "http://127.0.0.1:8787/f/ZHa3jCWItUmV2V7-x9W_Xg/northside-statement-oct-2026.xlsx",
+ "link_expires_in_days": 7,
+ "help_url": "http://127.0.0.1:8787/inquire?p=pdf-to-excel&r=bQ40AdrQ9TS_"
+}
+download: HTTP 200, 6,468 bytes, XLSX
+  sheet 'Table 1 (p1)': 15 rows x 6 cols; last row: ['2026-10-30', 'INV-3492', 'Delivery fee', 1, 45, 45]
+  sheet 'Table 2 (p2)': 5 rows x 3 cols; last row: ['Total due', 10, 7536.6]
+============================================================================== 
+FAILURES: 0
